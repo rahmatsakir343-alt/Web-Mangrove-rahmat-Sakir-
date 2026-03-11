@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Analisis Mangrove NDVI NDMI</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Segoe UI, Arial;
+background:#f1f1f1;
+}
+
+/* CONTAINER */
+
+.slide{
+width:1200px;
+margin:auto;
+background:white;
+margin-bottom:40px;
+
+/* animasi awal */
+opacity:0;
+transform:translateY(60px);
+transition:all 0.9s ease;
+}
+
+/* slide aktif */
+
+.slide.show{
+opacity:1;
+transform:translateY(0);
+}
+
+/* COVER */
+
+.cover{
+position:relative;
+height:620px;
+color:white;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+overflow:hidden;
+}
+
+/* gambar background */
+
+.cover img.bg{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+object-fit:cover;
+z-index:0;
+}
+
+/* overlay hijau */
+
+.cover::after{
+content:"";
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,110,55,0.65);
+z-index:1;
+}
+
+/* teks di atas overlay */
+
+.cover h1,
+.cover h2,
+.cover p{
+position:relative;
+z-index:2;
+}
+
+.cover h1{
+font-size:56px;
+margin:10px;
+}
+
+.cover h2{
+font-size:40px;
+margin:6px;
+}
+
+.logo{
+position:absolute;
+bottom:40px;
+left:40px;
+width:170px;
+z-index:2;
+}
+
+.email{
+position:absolute;
+bottom:50px;
+right:40px;
+font-size:18px;
+z-index:2;
+}
+
+/* SECTION TITLE */
+
+.section-title{
+display:inline-block;
+background:linear-gradient(#3ca65c,#2b7a45);
+color:white;
+padding:10px 28px;
+border-radius:30px;
+font-size:40px;
+margin-bottom:20px;
+}
+
+/* LATAR BELAKANG */
+
+.green-box{
+background:#2c7a43;
+color:white;
+padding:25px;
+border-radius:20px;
+line-height:1.7;
+font-size:18px;
+}
+
+/* FLEX */
+
+.row{
+display:flex;
+gap:40px;
+align-items:flex-start;
+}
+
+/* PROSEDUR */
+
+.circle{
+width:55px;
+height:55px;
+background:#2c7a43;
+color:white;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:22px;
+margin-right:20px;
+}
+
+.step{
+display:flex;
+align-items:center;
+margin-bottom:22px;
+font-size:22px;
+}
+
+/* IMAGE */
+
+.img-large{
+width:360px;
+}
+
+.img-medium{
+width:420px;
+}
+
+.img-map{
+width:500px;
+}
+
+/* TABLE */
+
+table{
+border-collapse:collapse;
+margin-top:15px;
+}
+
+table th,table td{
+border:1px solid #888;
+padding:12px;
+text-align:center;
+}
+
+/* FOOTER CONTACT */
+
+.footer{
+background:#2c7a43;
+color:white;
+padding:40px;
+display:flex;
+justify-content:space-around;
+align-items:center;
+}
+
+.footer div{
+display:flex;
+align-items:center;
+gap:15px;
+font-size:20px;
+}
+
+/* efek hover kecil */
+
+.slide:hover{
+transform:scale(1.01);
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- COVER -->
+
+<div class="slide cover">
+
+<img src="images/mangrove1.jpg" class="bg">
+
+<h1>ANALISIS LUASAN MANGROVE</h1>
+<h2>MENGGUNAKAN KOMBINASI</h2>
+<h2>ALGORITMA NDVI DAN NDMI</h2>
+
+<p>Oleh : Rahmat Sakir</p>
+<p>NIM. 08051282328051</p>
+
+<img src="images/logo-unsri.png" class="logo">
+
+<div class="email">rahmatsakir343@gmail.com</div>
+
+</div>
+
+
+
+<!-- LATAR BELAKANG -->
+
+<div class="slide" style="padding:40px">
+
+<div class="section-title">Latar Belakang</div>
+
+<div class="green-box">
+Ekosistem mangrove memiliki peran penting secara ekologis dan sosial-ekonomi. Secara ekologis,
+mangrove berfungsi melindungi pantai dari abrasi dan gelombang laut, menyimpan karbon biru (blue
+carbon), serta menjadi habitat bagi berbagai biota perikanan. Selain itu, mangrove juga menjadi sumber
+penghidupan bagi masyarakat pesisir. Namun, secara nasional Indonesia masih mengalami penurunan
+dan kerusakan hutan mangrove yang cukup signifikan akibat tekanan aktivitas manusia (Murdiyarso &
+Ambo-Rappe, 2023).
+</div>
+
+<p style="margin-top:20px;font-size:18px">
+Penelitian menunjukkan bahwa Indonesia mengalami penurunan luas mangrove yang cukup signifikan,
+dengan kehilangan sekitar 40% dalam beberapa dekade terakhir. Penurunan tersebut terutama
+disebabkan oleh konversi lahan untuk tambak, pembangunan pesisir, serta berbagai aktivitas ekonomi di
+wilayah pesisir (Arifanti, et al. 2025)
+</p>
+
+<div class="row">
+
+<div style="flex:1">
+
+<div class="section-title">Tujuan</div>
+
+<ol>
+<li>Menganalisis luasan dan kerapatan mangrove  
+     menggunakan kombinasi algoritma NDVI dan  
+    NDMI dari citra satelit.</li>
+<li> Mengidentifikasi kondisi vegetasi mangrove 
+   untuk mengetahui potensi degradasi ekosistem 
+    mangrove di wilayah pesisir.</li>
+</ol>
+
+</div>
+
+<div style="flex:1">
+
+<div class="section-title">Manfaat</div>
+
+<ol>
+<li>Menyediakan informasi spasial mengenai kondisi 
+   dan distribusi mangrove sebagai dasar pengelolaan 
+    dan konservasi.</li>
+<li>Mendukung pengambilan kebijakan dalam upaya 
+    pelestarian ekosistem mangrove secara 
+    berkelanjutan.</li>
+</ol>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<!-- PROSEDUR -->
+
+<div class="slide" style="padding:40px">
+
+<div class="row">
+
+<img src="images/mangrove2.jpg" class="img-large">
+
+<div>
+
+<h1>Prosedur Pengolahan</h1>
+
+<div class="step"><div class="circle">01</div>Persiapan dan Input Data Citra</div>
+
+<div class="step"><div class="circle">02</div>Penyamaan Resolusi Spasial (Resampling)</div>
+
+<div class="step"><div class="circle">03</div>Perhitungan Indeks Vegetasi (NDVI)</div>
+
+<div class="step"><div class="circle">04</div>Perhitungan Indeks Kelembapan Vegetasi (NDMI)</div>
+
+<div class="step"><div class="circle">05</div>Klasifikasi Mangrove dan Perhitungan Luasan</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- INPUT DATA -->
+
+<div class="slide" style="padding:40px">
+
+<h1 style="color:#6cc24a;font-size:60px">01 Persiapan dan Input Data Citra</h1>
+<h2>Tahap awal adalah menyiapkan data citra Sentinel-2A dengan tingkat tutupan awan kurang dari 20%. Band
+yang digunakan meliputi Band 4 (Red), Band 8 (Near Infrared/NIR), dan Band 11 (Shortwave Infrared/SWIR).
+Seluruh band kemudian diinput ke dalam perangkat lunak GIS seperti ArcGIS melalui menu Add Data.</h2>
+
+<div class="row">
+
+<img src="images/siapkan-data.png" class="img-medium">
+
+<img src="images/add-data.png" class="img-medium">
+
+</div>
+
+</div>
+
+
+
+<!-- RESAMPLING -->
+
+<div class="slide" style="padding:40px">
+
+<h1 style="color:#6cc24a;font-size:60px">02 Penyamaan Resolusi Spasial (Resampling)</h1>
+<h2>Karena Band 11 memiliki resolusi 20 m, sedangkan Band 4 dan Band 8 memiliki resolusi 10 m, maka dilakukan proses
+resampling agar seluruh band memiliki resolusi yang sama. Proses ini dilakukan pada Band 11 menggunakan metode
+Bilinear interpolation sehingga menghasilkan raster baru dengan resolusi 10 m</h2>
+
+<div class="row">
+
+<img src="images/resample.png" class="img-medium">
+
+<img src="images/output-resample.png" class="img-medium">
+
+</div>
+
+</div>
+
+
+
+<!-- NDVI NDMI -->
+
+<div class="slide" style="padding:40px">
+
+<div class="row">
+
+<div style="flex:1">
+
+<h1 style="color:#6cc24a">03 Perhitungan Indeks
+Vegetasi (NDVI)</h1>
+<h2>Tahap selanjutnya adalah menghitung Normalized
+Difference Vegetation Index (NDVI) menggunakan Raster
+Calculator dengan rumus:</h2>
+
+<h3>NDVI = (B8−B4)/(B8+B4)</h3>
+
+<h1 style="color:#6cc24a;margin-top:40px">04 Perhitungan Indeks
+Kelembapan Vegetasi (NDMI)</h1>
+<h2>Setelah NDVI dihitung, dilakukan perhitungan
+Normalized Difference Moisture Index (NDMI)
+dengan rumus:</h2>
+
+<h3>NDMI = (B8−B11)/(B8+B11)</h3>
+
+</div>
+
+<div>
+
+<img src="images/ndvi.png" class="img-medium"><br><br>
+
+<img src="images/ndmi.png" class="img-medium">
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<!-- KLASIFIKASI -->
+
+<div class="slide" style="padding:40px">
+
+<h1><span style="color:#6cc24a">05</span> Klasifikasi Mangrove dan Perhitungan Luasan</h1>
+<h2>Nilai NDVI dan NDMI digabungkan menggunakan Raster Calculator untuk mengklasifikasikan area mangrove
+berdasarkan rentang nilai tertentu. Hasil klasifikasi kemudian dikonversi dari raster menjadi polygon, dilakukan
+seleksi area mangrove, dan selanjutnya dihitung luasnya menggunakan Calculate Geometry dengan satuan
+hektar. Nilai total luas diperoleh dari statistik field area pada tabel atribut</h2>
+
+<div class="row">
+
+<div>
+
+<table>
+
+<tr>
+<th>Klasifikasi</th>
+<th>NDVI</th>
+<th>NDMI</th>
+</tr>
+
+<tr>
+<td>Vegetasi Mangrove</td>
+<td>0.3 – 0.7</td>
+<td>0.2 – 0.5</td>
+</tr>
+
+<tr>
+<td>Vegetasi Non Mangrove</td>
+<td>0.1 – 0.7</td>
+<td>0 – 0.2</td>
+</tr>
+
+<tr>
+<td>Non Vegetasi</td>
+<td>< 0.1</td>
+<td>0 – -0.5</td>
+</tr>
+
+</table>
+
+<p><b>Prasetyo et al. 2025</b></p>
+
+</div>
+
+<img src="images/luasan-mangrove.png" class="img-map">
+
+</div>
+
+</div>
+
+
+
+<!-- DAFTAR PUSTAKA -->
+
+<div class="slide" style="padding:40px">
+
+<h1 style="background:#2c7a43;color:white;padding:20px">Daftar Pustaka</h1>
+
+<p>Arifanti, V. B., Basyuni, M., Suharti, S., Slamet, B., Karlina, E., Sidik, F., ... & Ali, H. M. (2025). Assessing the
+environmental and socioeconomic impacts of mangrove loss in Indonesia: A synthesis for science-based policy.
+Forest Science and Technology, 21(4), 430-446</p>
+<p>Murdiyarso D, & Ambo-Rappe R. 2023. Coastal area rehabilitation for climate change mitigation: The role of
+mangroves and subnational emissions reductions. CIFOR</p>
+<p>Prasetyo AT, Hartoni H, Amal I, & Utami RT. 2025. Analisis spasial perubahan luas mangrove berbasis citra sentinel-2a
+di Delta Upang, Kabupaten Banyuasin. Marine Research Vol. 14(3):585-594
+</p>
+
+</div>
+
+<!-- TERIMA KASIH -->
+
+<div class="slide">
+
+<h1 style="text-align:center;font-size:100px;margin-top:100px">
+Terima Kasih
+</h1>
+
+<div class="footer">
+
+<div>📞 082126793996</div>
+<div>✉ rahmatsakir343@gmail.com</div>
+<div>🏠 Indralaya Indah</div>
+
+</div>
+
+</div>
+
+
+
+<script>
+
+/* animasi muncul saat scroll */
+
+const slides=document.querySelectorAll(".slide");
+
+function revealSlides(){
+
+slides.forEach(slide=>{
+
+const top=slide.getBoundingClientRect().top;
+const trigger=window.innerHeight*0.85;
+
+if(top<trigger){
+slide.classList.add("show");
+}
+
+});
+
+}
+
+window.addEventListener("scroll",revealSlides);
+
+revealSlides();
+
+</script>
+
+</body>
+</html>
